@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A typing speed tester that measures WPM, CPM, accuracy and errors in real time." />
+  <title>Typing Speed Tester</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">&#9000;</span>
+        <div>
+          <h1>Typing Speed Tester</h1>
+          <p class="subtitle">Measure your speed and accuracy in real time.</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <label class="select-wrap">
+          <span class="visually-hidden">Test mode</span>
+          <select id="modeSelect" aria-label="Test mode">
+            <option value="untimed">Untimed passage</option>
+            <option value="30">30-second sprint</option>
+            <option value="60">60-second sprint</option>
+          </select>
+        </label>
+        <button id="restartBtn" class="btn btn-ghost" type="button">Restart</button>
+        <button id="newBtn" class="btn btn-primary" type="button">New passage</button>
+      </div>
+    </header>
+
+    <section class="stats" aria-label="Live statistics">
+      <div class="stat">
+        <span class="stat-label">Time</span>
+        <span class="stat-value" id="statTime">0:00.0</span>
+      </div>
+      <div class="stat stat-primary">
+        <span class="stat-label">WPM</span>
+        <span class="stat-value" id="statWpm" aria-live="polite">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">CPM</span>
+        <span class="stat-value" id="statCpm">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Accuracy</span>
+        <span class="stat-value" id="statAccuracy">100%</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Errors</span>
+        <span class="stat-value" id="statErrors">0</span>
+      </div>
+    </section>
+
+    <section class="stage" id="stage">
+      <div class="passage-wrap" id="passageWrap">
+        <div class="passage" id="passageView" aria-hidden="true"></div>
+        <textarea
+          id="typingInput"
+          class="typing-input"
+          aria-label="Type the passage here"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          rows="1"
+        ></textarea>
+      </div>
+
+      <div class="progress" id="progress" aria-hidden="true">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <div class="results" id="resultsView" hidden>
+        <p class="results-kicker" id="resultsReason">Passage complete</p>
+        <h2 class="results-title" id="resultsTitle">Well done!</h2>
+        <div class="results-grid">
+          <div class="result highlight">
+            <span>WPM</span>
+            <strong id="resWpm">0</strong>
+          </div>
+          <div class="result">
+            <span>CPM</span>
+            <strong id="resCpm">0</strong>
+          </div>
+          <div class="result">
+            <span>Accuracy</span>
+            <strong id="resAccuracy">100%</strong>
+          </div>
+          <div class="result">
+            <span>Time</span>
+            <strong id="resTime">0.0s</strong>
+          </div>
+          <div class="result">
+            <span>Errors</span>
+            <strong id="resErrors">0</strong>
+          </div>
+          <div class="result">
+            <span>Correct chars</span>
+            <strong id="resChars">0 / 0</strong>
+          </div>
+        </div>
+        <div class="results-actions">
+          <button id="retryBtn" class="btn btn-primary" type="button">Try again</button>
+          <button id="newBtn2" class="btn btn-ghost" type="button">New passage</button>
+        </div>
+      </div>
+    </section>
+
+    <p class="hint" id="hint">Start typing to begin. Backspace fixes mistakes; the timer stops when you reach the end.</p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
